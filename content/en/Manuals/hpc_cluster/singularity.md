@@ -27,7 +27,7 @@ Currently we are not supporting Slurm jobs being submitted from within a contain
 If you load the container `centos/7.9` and try to submit a job from within it will fail.
 Please contact support in order to work around this issue.
 
-Additionally, the building of Singularity contains on the cluster is not possible due to the steps requiring elevated permissions. If custom containers are required, you will need to build them on a machine that you have root/`sudo` access on (such as your local machine) or use a [Remote Builder](https://cloud.sylabs.io/builder).
+Additionally, the building of Singularity contains on the cluster is not possible due to the steps requiring elevated permissions. If custom containers are required, you will need to build them on a machine that you have root/`sudo` access on (such as your local machine).
 
 ## How to use Singularity
 
@@ -38,7 +38,7 @@ These 2 modes are very similar to job submission on the cluster; `srun` is used 
 
 ### Pulling Container Images
 
-The first step in using Singularity is to get a container to run inside of. Containers can be custom built, pulled from [Docker Hub](https://hub.docker.com/) or from [SyLabs Container Library](https://cloud.sylabs.io/).
+The first step in using Singularity is to get a container to run inside of. Containers can be custom built or pulled from [Docker Hub](https://hub.docker.com/).
 
 For example, if you wanted to run your program within an Ubuntu environment you could use the following command to pull the Ubuntu 22.04:
 ```bash
@@ -51,7 +51,6 @@ singularity pull docker://ubuntu:22.04
 
 Note that the environment within these containers will be limited, mainly you lose the ability to use the module system. This is expected, as the environment (and the operating system) within the container will be different than the one we are running on our nodes. Even if you are able to get the modules mounted within the container, compatability can not be guatanteed as different libraries versions and packages might be present within the container that the modules were not compiled with.
 
-> NOTE: If you get an error similar to "unexpected HTTP status: 401", make sure your [project](https://cloud.sylabs.io/dashboard#projects) on the Container Builder website is set to "Public".
 
 #### HPCC Provided Images
 
@@ -59,7 +58,7 @@ In an attempt to preserve some legacy software, we created a CentOS 7 image that
 
 ### Building Container Images
 
-In order to build a custom image, you must use a machine you have `sudo` access on or use a [Remote Builder](https://cloud.sylabs.io/builder).
+In order to build a custom image, you must use a machine you have `sudo` access on.
 
 #### Local/Sudo Machine
 
@@ -78,11 +77,6 @@ From: debian:12
 
 If the above file was named "debian.def", then an image could be build using `singularity build debian.sif debian.def`. This will create an image called `debian.sif` that can be ran using the sections below.
 
-#### Remote Builder
-
-After signing up for the [remote builder ](https://cloud.sylabs.io/builder), log in using the steps from `singularity remote login`.
-
-After logging in, you must create a definition file. We can use the same "debian.sif" file from the "Local/Sudo Machine" section. With the definition file, build the container image using `singularity build --remote debian.sif debian.def`. After the image has been built and downloaded, you can run it using the sections below.
 
 ### Interactive Singularity
 
