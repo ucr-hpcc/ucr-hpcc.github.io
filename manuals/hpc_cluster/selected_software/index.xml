@@ -2,18 +2,18 @@
 &lt;h2 id="alphafold3">AlphaFold3&lt;/h2>
 &lt;h3 id="loading-the-module">Loading the module&lt;/h3>
 &lt;p>You can load AlphaFold3 using the following commands:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load alphafold/3
-singularity shell $ALPHAFOLD_SING
+&lt;pre>&lt;code class="language-bash">module load apptainer alphafold/3
+apptainer shell $ALPHAFOLD_SING
 &lt;/code>&lt;/pre>
 &lt;p>You can also run AlphaFold3 with a gpu. If you wish to use a GPU, &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/jobs/#gpu-jobs">log into an A100 gpu node&lt;/a> and then use the following commands:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load alphafold/3
-singularity shell --nv $ALPHAFOLD_SING
+&lt;pre>&lt;code class="language-bash">module load apptainer alphafold/3
+apptainer shell --nv $ALPHAFOLD_SING
 &lt;/code>&lt;/pre>
 &lt;h3 id="using-alphafold-databases">Using AlphaFold databases&lt;/h3>
 &lt;p>A handful of databases are available at &lt;code>$ALPHAFOLD_DB&lt;/code> (available after loading the &lt;code>alphafold/3&lt;/code> module).&lt;/p>
 &lt;p>An example command is as follows:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load alphafold/3
-singularity shell --nv $ALPHAFOLD_SING
+&lt;pre>&lt;code class="language-bash">module load apptainer alphafold/3
+apptainer shell --nv $ALPHAFOLD_SING
 # Commands from here on are run inside of the Alphafold container
 python3 /app/alphafold/run_alphafold.py \
 --model_dir=$ALPHAFOLD_DB/model \
@@ -43,12 +43,12 @@ python3 /app/alphafold/run_alphafold.py \
 &lt;p>Description of AlphaFold2&lt;/p>
 &lt;h3 id="loading-the-module-1">Loading the module&lt;/h3>
 &lt;p>You can load AlphaFold2 using the following commands:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load alphafold/2
-singularity shell $ALPHAFOLD_SING
+&lt;pre>&lt;code class="language-bash">module load apptainer alphafold/2
+apptainer shell $ALPHAFOLD_SING
 &lt;/code>&lt;/pre>
 &lt;p>You can also run AlphaFold2 with a gpu. If you wish to use a GPU, &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/jobs/#gpu-jobs">log into a P100 gpu node&lt;/a> and then use the following commands:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load alphafold/2
-singularity shell --nv $ALPHAFOLD_SING
+&lt;pre>&lt;code class="language-bash">module load apptainer alphafold/2
+apptainer shell --nv $ALPHAFOLD_SING
 &lt;/code>&lt;/pre>
 &lt;h3 id="using-alphafold-databases-1">Using Alphafold Databases&lt;/h3>
 &lt;p>When running the alphafold command, you will be asked for certain databases. These databases can be found under the path $DATABASE_DIR/alphafold/&lt;version>. They can also be accessed using the &lt;code>$$ALPHAFOLD_DB&lt;/code> environment variable that is automatically set after loading the alphafold module.&lt;/p>

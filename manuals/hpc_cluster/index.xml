@@ -767,7 +767,7 @@ mpirun maker # Provide appropriate maker options here
 &lt;/code>&lt;/pre>
 &lt;h2 id="more-examples">More examples&lt;/h2>
 &lt;p>The range of differing jobs and how to submit them is endless:&lt;/p>
-&lt;pre>&lt;code>1. Singularity containers
+&lt;pre>&lt;code>1. [Apptainer (Singularity) containers](/manuals/hpc_cluster/singularity/)
 2. Database services
 3. Graphical user interfaces
 4. Etc ...
@@ -2178,60 +2178,121 @@ xeyes # Use this to test that x11 forwarding is working on a head node before go
 srun -p epyc -c 8 --mem 16GB --x11 --pty bash -l
 # Cluster (Compute node)
 xeyes # Verify x11 forwarding is still working on a compute node.
-&lt;/code>&lt;/pre></description></item><item><title>Manuals: Singularity Jobs</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/singularity/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/singularity/</guid><description>
-&lt;h2 id="what-is-singularity">What is Singularity&lt;/h2>
-&lt;p>In short, &lt;code>Singularity&lt;/code> is a program that will allow a user to run code or command, within a customized environment.
+&lt;/code>&lt;/pre></description></item><item><title>Manuals: Apptainer (Singularity) Jobs</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/singularity/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/singularity/</guid><description>
+&lt;h2 id="what-is-apptainer">What is Apptainer&lt;/h2>
+&lt;p>In short, &lt;code>Apptainer&lt;/code> is a program that allows a user to run code or commands within a customized environment.
 We will refer to this customized environment as a &lt;code>container&lt;/code>.
 This type of container system is common, the more popular one being &lt;a href="https://www.docker.com/">Docker&lt;/a>.
-Since &lt;code>Docker&lt;/code> requires root access and HPC users are not typically granted these permissions, we use Singularity instead.
-&lt;code>Docker&lt;/code> containers can be used via &lt;code>Singularity&lt;/code>, with varying compatibility.&lt;/p>
-&lt;p>&lt;code>Singularity&lt;/code> is forking into 2 branches:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://sylabs.io/">Singularity-CE&lt;/a> - Community Edition from Sylabs.io&lt;/li>
-&lt;li>&lt;a href="https://apptainer.org/">Apptainer&lt;/a> - Original Sinularity open source project&lt;/li>
-&lt;/ul>
-&lt;p>We will be using &lt;code>Apptainer&lt;/code> when it is ready for production use.
-However, in the meantime, &lt;code>singularity-ce&lt;/code> is currently availble on the cluster.&lt;/p>
+Since &lt;code>Docker&lt;/code> requires root access and HPC users are not typically granted these permissions, we use Apptainer instead.
+&lt;code>Docker&lt;/code> containers can be used via &lt;code>Apptainer&lt;/code>, with varying compatibility.&lt;/p>
+&lt;h2 id="apptainer-vs-singularity">Apptainer vs. Singularity&lt;/h2>
+&lt;p>&lt;code>Apptainer&lt;/code> is the new name of the original open source &lt;code>Singularity&lt;/code> project, which moved to the &lt;a href="https://www.linuxfoundation.org/">Linux Foundation&lt;/a> in 2021.
+A separate fork, &lt;code>SingularityCE&lt;/code>, is maintained by &lt;a href="https://sylabs.io/">Sylabs&lt;/a>.
+The two are still largely compatible: they use the same &lt;code>.sif&lt;/code> image format and the same definition file syntax.&lt;/p>
+&lt;p>&lt;strong>Apptainer is now the preferred container platform on the cluster.&lt;/strong> New work should use the &lt;code>apptainer&lt;/code> module:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer --version
+&lt;/code>&lt;/pre>
+&lt;p>For compatibility, the &lt;code>apptainer&lt;/code> module also provides a &lt;code>singularity&lt;/code> command that runs Apptainer.
+This means existing scripts that call &lt;code>singularity&lt;/code> will keep working after loading &lt;code>apptainer&lt;/code>.
+The older &lt;code>singularity&lt;/code> and &lt;code>singularity-ce&lt;/code> modules are still installed for existing workflows, but they are no longer recommended for new work.&lt;/p>
+&lt;p>If you are converting existing scripts, here are the main differences:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Singularity&lt;/th>
+&lt;th>Apptainer&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>module load singularity&lt;/code>&lt;/td>
+&lt;td>&lt;code>module load apptainer&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>singularity &amp;lt;command&amp;gt;&lt;/code>&lt;/td>
+&lt;td>&lt;code>apptainer &amp;lt;command&amp;gt;&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SINGULARITYENV_&amp;lt;NAME&amp;gt;&lt;/code>&lt;/td>
+&lt;td>&lt;code>APPTAINERENV_&amp;lt;NAME&amp;gt;&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SINGULARITY_CACHEDIR&lt;/code>&lt;/td>
+&lt;td>&lt;code>APPTAINER_CACHEDIR&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>library://&lt;/code> (Sylabs Cloud Library)&lt;/td>
+&lt;td>No longer available, use &lt;code>docker://&lt;/code> or &lt;code>oras://&lt;/code> instead&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
 &lt;h2 id="limitations">Limitations&lt;/h2>
 &lt;p>Currently we are not supporting Slurm jobs being submitted from within a container.
-If you load the container &lt;code>centos/7.9&lt;/code> and try to submit a job from within it will fail.
+If you load the container &lt;code>centos/7.9&lt;/code> and try to submit a job from within it, it will fail.
 Please contact support in order to work around this issue.&lt;/p>
-&lt;p>Additionally, the building of Singularity contains on the cluster is not possible due to the steps requiring elevated permissions. If custom containers are required, you will need to build them on a machine that you have root/&lt;code>sudo&lt;/code> access on (such as your local machine).&lt;/p>
-&lt;h2 id="how-to-use-singularity">How to use Singularity&lt;/h2>
-&lt;p>You can use Singularity by running &lt;code>module load singularity&lt;/code>.
-You can run &lt;code>singularity&lt;/code> in an interactive mode by calling a shell, or you can run &lt;code>singularity&lt;/code> in a non-interactive mode and just pass it a script/program to run.
+&lt;h2 id="how-to-use-apptainer">How to use Apptainer&lt;/h2>
+&lt;p>You can use Apptainer by running &lt;code>module load apptainer&lt;/code>.
+You can run &lt;code>apptainer&lt;/code> in an interactive mode by calling a shell, or you can run &lt;code>apptainer&lt;/code> in a non-interactive mode and just pass it a script/program to run.
 These 2 modes are very similar to job submission on the cluster; &lt;code>srun&lt;/code> is used for interactive, while &lt;code>sbatch&lt;/code> is used for non-interactive.&lt;/p>
 &lt;h3 id="pulling-container-images">Pulling Container Images&lt;/h3>
-&lt;p>The first step in using Singularity is to get a container to run inside of. Containers can be custom built or pulled from &lt;a href="https://hub.docker.com/">Docker Hub&lt;/a>.&lt;/p>
-&lt;p>For example, if you wanted to run your program within an Ubuntu environment you could use the following command to pull the Ubuntu 22.04:&lt;/p>
-&lt;pre>&lt;code class="language-bash"># From Singularity Library:
-singularity pull library://library/default/ubuntu:22.04
-# From Docker Hub:
-singularity pull docker://ubuntu:22.04
+&lt;p>The first step in using Apptainer is to get a container to run inside of. Containers can be custom built (see &lt;a href="#building-container-images">Building Container Images&lt;/a>) or pulled from a registry such as &lt;a href="https://hub.docker.com/">Docker Hub&lt;/a>.&lt;/p>
+&lt;p>For example, if you wanted to run your program within an Ubuntu environment you could use the following command to pull Ubuntu 22.04:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer pull docker://ubuntu:22.04
 &lt;/code>&lt;/pre>
-&lt;p>Note that the environment within these containers will be limited, mainly you lose the ability to use the module system. This is expected, as the environment (and the operating system) within the container will be different than the one we are running on our nodes. Even if you are able to get the modules mounted within the container, compatability can not be guatanteed as different libraries versions and packages might be present within the container that the modules were not compiled with.&lt;/p>
+&lt;p>This will create an image file called &lt;code>ubuntu_22.04.sif&lt;/code> in your current directory.&lt;/p>
+&lt;p>Note that the environment within these containers will be limited, mainly you lose the ability to use the module system. This is expected, as the environment (and the operating system) within the container will be different than the one we are running on our nodes. Even if you are able to get the modules mounted within the container, compatibility can not be guaranteed as different library versions and packages might be present within the container that the modules were not compiled with.&lt;/p>
+&lt;h4 id="cache-directory">Cache Directory&lt;/h4>
+&lt;p>Apptainer caches downloaded image layers in &lt;code>~/.apptainer/cache&lt;/code>. This can quickly use a lot of your home directory quota. To avoid this, point the cache to your bigdata space:&lt;/p>
+&lt;pre>&lt;code class="language-bash">export APPTAINER_CACHEDIR=~/bigdata/.apptainer/cache
+&lt;/code>&lt;/pre>
+&lt;p>You can add this line to your &lt;code>~/.bashrc&lt;/code> so it is always set. The cache can be cleared at any time with &lt;code>apptainer cache clean&lt;/code>.&lt;/p>
+&lt;h4 id="accessing-your-files-bind-paths">Accessing Your Files (Bind Paths)&lt;/h4>
+&lt;p>By default, Apptainer makes your home directory (&lt;code>/rhome/$USER&lt;/code>), your current directory, and &lt;code>/tmp&lt;/code> available inside the container. Other cluster paths, such as &lt;code>/bigdata&lt;/code>, are &lt;strong>not&lt;/strong> available unless you bind them with the &lt;code>--bind&lt;/code> option:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer exec --bind /bigdata ubuntu_22.04.sif ls /bigdata
+&lt;/code>&lt;/pre>
+&lt;p>To bind the same paths every time, set the &lt;code>APPTAINER_BINDPATH&lt;/code> environment variable instead (for example in your &lt;code>~/.bashrc&lt;/code>):&lt;/p>
+&lt;pre>&lt;code class="language-bash">export APPTAINER_BINDPATH=/bigdata
+&lt;/code>&lt;/pre>
 &lt;h4 id="hpcc-provided-images">HPCC Provided Images&lt;/h4>
 &lt;p>In an attempt to preserve some legacy software, we created a CentOS 7 image that integrates with the old CentOS 7 modules. Access to the CentOS 7 container can be granted by running &lt;code>module load centos/7.9&lt;/code>. This will set the &lt;code>CENTOS7_SING&lt;/code> environment variable, which is the location of the CentOS 7 container image. Usage examples of the CentOS 7 image are in the below sections.&lt;/p>
 &lt;h3 id="building-container-images">Building Container Images&lt;/h3>
-&lt;p>In order to build a custom image, you must use a machine you have &lt;code>sudo&lt;/code> access on.&lt;/p>
-&lt;h4 id="localsudo-machine">Local/Sudo Machine&lt;/h4>
-&lt;p>Installing Singularity is outside of the scope for this tutorial. Please see the &lt;a href="https://docs.sylabs.io/guides/3.9/admin-guide/installation.html">Installing SingularityCE&lt;/a> steps.&lt;/p>
-&lt;p>Once Singularity is installed, you must create a definition (def) file. More details on creating a definition file can be found on the Singularity &lt;a href="https://docs.sylabs.io/guides/3.9/user-guide/definition_files.html">The Definition File&lt;/a> documentation, but a simple definition file of a Debian container that installs Python3 is the following:&lt;/p>
-&lt;pre>&lt;code>BootStrap: docker
+&lt;p>&lt;strong>Custom containers can now be built directly on the cluster.&lt;/strong>
+Previously, building a container required a machine where you had root/&lt;code>sudo&lt;/code> (administrator) access, such as your own computer.
+This is no longer the case: Apptainer can build images as a regular user, without any elevated permissions.&lt;/p>
+&lt;p>To build a container, you first need a definition (def) file. More details on creating a definition file can be found in the Apptainer &lt;a href="https://apptainer.org/docs/user/latest/definition_files.html">Definition Files&lt;/a> documentation, but a simple definition file of a Debian container that installs Python 3 is the following:&lt;/p>
+&lt;pre>&lt;code>Bootstrap: docker
 From: debian:12
 %post
 apt-get update -y
 apt-get install -y python3
+%runscript
+python3 &amp;quot;$@&amp;quot;
 &lt;/code>&lt;/pre>
-&lt;p>If the above file was named &amp;ldquo;debian.def&amp;rdquo;, then an image could be build using &lt;code>singularity build debian.sif debian.def&lt;/code>. This will create an image called &lt;code>debian.sif&lt;/code> that can be ran using the sections below.&lt;/p>
-&lt;h3 id="interactive-singularity">Interactive Singularity&lt;/h3>
-&lt;p>When running singularity you need to provide the path to a &lt;code>singularity&lt;/code> image file.
+&lt;p>If the above file was named &lt;code>debian.def&lt;/code>, then an image can be built with:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer build debian.sif debian.def
+&lt;/code>&lt;/pre>
+&lt;p>This will create an image called &lt;code>debian.sif&lt;/code> that can be run using the sections below. For example, &lt;code>apptainer run debian.sif -c &amp;quot;print('Hello')&amp;quot;&lt;/code> will run the &lt;code>%runscript&lt;/code> section, and &lt;code>apptainer exec debian.sif python3 --version&lt;/code> will run any command inside the container.&lt;/p>
+&lt;p>Building an image can be CPU and memory intensive, so please do this on a compute node rather than a head node. For example, from an interactive job:&lt;/p>
+&lt;pre>&lt;code class="language-bash">srun -p epyc -c 4 --mem=8g --time=1:00:00 --pty bash -l
+module load apptainer
+apptainer build debian.sif debian.def
+&lt;/code>&lt;/pre>
+&lt;p>Or as a batch job:&lt;/p>
+&lt;pre>&lt;code class="language-bash">sbatch -p epyc -c 4 --mem=8g --time=1:00:00 --wrap=&amp;quot;module load apptainer; apptainer build debian.sif debian.def&amp;quot;
+&lt;/code>&lt;/pre>
+&lt;p>Some definition files may still require more permissions than a regular user build allows (for example, ones that change file ownership or need to run as the real root user). If a build fails with permission errors, you can try adding the &lt;code>--fakeroot&lt;/code> option, or contact support for help.&lt;/p>
+&lt;h3 id="interactive-apptainer">Interactive Apptainer&lt;/h3>
+&lt;p>When running Apptainer you need to provide the path to an image file.
 For example, this would be the most basic way to get a shell within your container:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
-singularity pull library://library/default/ubuntu:22.04
-singularity shell ubuntu_22.04.sif
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer pull docker://ubuntu:22.04
+apptainer shell ubuntu_22.04.sif
 cat /etc/os-release # Inside Container
-&amp;gt; PRETTY_NAME=&amp;quot;Ubuntu 22.04.4 LTS&amp;quot;
+&amp;gt; PRETTY_NAME=&amp;quot;Ubuntu 22.04.5 LTS&amp;quot;
 &amp;gt; NAME=&amp;quot;Ubuntu&amp;quot;
 &amp;gt; VERSION_ID=&amp;quot;22.04&amp;quot;
 &lt;/code>&lt;/pre>
@@ -2245,16 +2306,15 @@ centos.sh
 &lt;/code>&lt;/pre>
 &lt;p>While running containers on a head node is technically possible, compute resources are still limited. You can use the following commands to run a job on a compute node:&lt;/p>
 &lt;p>Ubuntu:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
-singularity pull library://library/default/ubuntu:22.04
-singularity shell ubuntu_22.04.sif
-srun -p epyc --mem=1g -c 4 --time=2:00:00 --pty singularity shell ubuntu_22.04.sif
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer pull docker://ubuntu:22.04
+srun -p epyc --mem=1g -c 4 --time=2:00:00 --pty apptainer shell ubuntu_22.04.sif
 hostname # Inside container
 &amp;gt; r21
 cat /etc/os-release # Inside container
-&amp;gt; PRETTY_NAME=&amp;quot;Ubuntu 22.04.4 LTS&amp;quot;
+&amp;gt; PRETTY_NAME=&amp;quot;Ubuntu 22.04.5 LTS&amp;quot;
 &amp;gt; NAME=&amp;quot;Ubuntu&amp;quot;
-&amp;gt; VERSION_ID=&amp;quot;22.04
+&amp;gt; VERSION_ID=&amp;quot;22.04&amp;quot;
 &lt;/code>&lt;/pre>
 &lt;p>CentOS 7:&lt;/p>
 &lt;pre>&lt;code class="language-bash">module load centos
@@ -2264,20 +2324,20 @@ cat /etc/os-release # Inside container
 &amp;gt; NAME=&amp;quot;CentOS Linux&amp;quot;
 &amp;gt; VERSION_ID=&amp;quot;7&amp;quot;
 &lt;/code>&lt;/pre>
-&lt;h3 id="non-interactive-singularity">Non-Interactive Singularity&lt;/h3>
-&lt;p>When running singularity non-interactivly, the same basic rules apply. We need a path to our &lt;code>singularity&lt;/code> image file as well as a command to run.&lt;/p>
+&lt;h3 id="non-interactive-apptainer">Non-Interactive Apptainer&lt;/h3>
+&lt;p>When running Apptainer non-interactively, the same basic rules apply. We need a path to our image file as well as a command to run.&lt;/p>
 &lt;h4 id="basics">Basics&lt;/h4>
 &lt;p>For example, here is the basic syntax:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
-singularity exec /path/to/singularity/image someCommand
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer exec /path/to/image.sif someCommand
 &lt;/code>&lt;/pre>
-&lt;p>Using &lt;code>ubuntu.sif&lt;/code> as an example, you can execute an abitraty command like so:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
-singularity pull library://library/default/ubuntu:22.04
-singularity exec ubuntu_22.04.sif cat /etc/os-release
+&lt;p>Using the Ubuntu image as an example, you can execute an arbitrary command like so:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer pull docker://ubuntu:22.04
+apptainer exec ubuntu_22.04.sif cat /etc/os-release
 &lt;/code>&lt;/pre>
 &lt;p>And using our CentOS 7 image:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
+&lt;pre>&lt;code class="language-bash">module load centos
 singularity exec $CENTOS7_SING cat /etc/redhat-release
 &lt;/code>&lt;/pre>
 &lt;h4 id="shortcuts">Shortcuts&lt;/h4>
@@ -2291,37 +2351,40 @@ centos.sh &amp;quot;module load samtools; samtools --help&amp;quot;
 &lt;/code>&lt;/pre>
 &lt;h4 id="jobs">Jobs&lt;/h4>
 &lt;p>Here is an example job submitted using an Ubuntu container:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load singularity
-singularity pull library://library/default/ubuntu:22.04
-sbatch -p epyc --wrap=&amp;quot;singularity exec ubuntu_22.04.sif cat /etc/os-release; whoami; date&amp;quot;
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer pull docker://ubuntu:22.04
+sbatch -p epyc --wrap=&amp;quot;module load apptainer; apptainer exec ubuntu_22.04.sif cat /etc/os-release; whoami; date&amp;quot;
 &lt;/code>&lt;/pre>
 &lt;p>Here is an example submitted as a job using the CentOS 7 container:&lt;/p>
 &lt;pre>&lt;code class="language-bash">module load centos
 sbatch -p epyc --wrap=&amp;quot;centos.sh 'module load samtools; samtools --help'&amp;quot;
 &lt;/code>&lt;/pre>
 &lt;h4 id="variables">Variables&lt;/h4>
-&lt;p>Here is an example with passing environment variables:&lt;/p>
-&lt;pre>&lt;code class="language-bash">export SINGULARITYENV_SOMETHING='stuff'
+&lt;p>To pass an environment variable into an Apptainer container, add the &lt;code>APPTAINERENV_&lt;/code> prefix to its name:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+export APPTAINERENV_SOMETHING='stuff'
+apptainer exec ubuntu_22.04.sif bash -c 'echo $SOMETHING'
+&lt;/code>&lt;/pre>
+&lt;p>The CentOS 7 container (&lt;code>centos.sh&lt;/code>) still uses Singularity, so use the &lt;code>SINGULARITYENV_&lt;/code> prefix instead:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load centos
+export SINGULARITYENV_SOMETHING='stuff'
 centos.sh 'echo $SOMETHING'
 &lt;/code>&lt;/pre>
-&lt;blockquote>
-&lt;p>Notice: Just add the &lt;code>SINGULARITYENV_&lt;/code> prefix to pass any varibales to the centos container.&lt;/p>
-&lt;/blockquote>
 &lt;h4 id="enable-gpus">Enable GPUs&lt;/h4>
 &lt;p>First review how to submit a GPU job from &lt;a href="../../manuals/hpc_cluster/jobs/#gpu-jobs">here&lt;/a>.
 Then request an interactive GPU job, or embed one of the following within your submission script.&lt;/p>
-&lt;p>In order to enable GPUs within your container you need to add the &lt;code>--nv&lt;/code> option to the singularity command:&lt;/p>
-&lt;pre>&lt;code class="language-bash">module load centos
-singularity exec -nv $CENTOS7_SING cat /etc/redhat-release
+&lt;p>In order to enable GPUs within your container you need to add the &lt;code>--nv&lt;/code> option to the &lt;code>apptainer&lt;/code> command:&lt;/p>
+&lt;pre>&lt;code class="language-bash">module load apptainer
+apptainer exec --nv ubuntu_22.04.sif nvidia-smi
 &lt;/code>&lt;/pre>
-&lt;p>However, when using the &lt;code>centos&lt;/code> shortcut it is easier to just set the following environment variable then run &lt;code>centos.sh&lt;/code> as usual:&lt;/p>
+&lt;p>When using the &lt;code>centos&lt;/code> shortcut it is easier to just set the following environment variable, then run &lt;code>centos.sh&lt;/code> as usual:&lt;/p>
 &lt;pre>&lt;code class="language-bash">module load centos
 export SINGULARITY_NV=1
 centos.sh
 &lt;/code>&lt;/pre>
-&lt;h2 id="singularity-usecases">Singularity Usecases&lt;/h2>
-&lt;p>In addition to using Singularity to run operating system containers (Debian, Ubuntu, CentOS, etc), it can also be used to run certain software on the cluster.&lt;/p>
-&lt;p>The most prominent example of this is AlphaFold. If you are interested in using AlphaFold on the cluster, see the &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/alphafold/">AlphaFold Usage on HPCC&lt;/a> page of our documentation. In addition to AlphaFold, we also offer &lt;code>freefem&lt;/code> and &lt;code>prymetime&lt;/code> through singularity, available by using &lt;code>module load freefem&lt;/code> and &lt;code>module load prymetime&lt;/code> respectively, and runnable with using &lt;code>singularity shell $FREEFEM_SING&lt;/code> and &lt;code>singularity shell $PRYMETIME_SING&lt;/code>.&lt;/p></description></item><item><title>Manuals: Data Transfer</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/data/</guid><description>
+&lt;h2 id="apptainer-use-cases">Apptainer Use Cases&lt;/h2>
+&lt;p>In addition to using Apptainer to run operating system containers (Debian, Ubuntu, CentOS, etc), it can also be used to run certain software on the cluster.&lt;/p>
+&lt;p>The most prominent example of this is AlphaFold. If you are interested in using AlphaFold on the cluster, see the &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/alphafold/">AlphaFold Usage on HPCC&lt;/a> page of our documentation. In addition to AlphaFold, we also offer &lt;code>freefem&lt;/code> and &lt;code>prymetime&lt;/code> as containers, available by using &lt;code>module load apptainer freefem&lt;/code> and &lt;code>module load apptainer prymetime&lt;/code> respectively, and runnable with &lt;code>apptainer shell $FREEFEM_SING&lt;/code> and &lt;code>apptainer shell $PRYMETIME_SING&lt;/code>.&lt;/p></description></item><item><title>Manuals: Data Transfer</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/data/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/data/</guid><description>
 &lt;blockquote>
 &lt;p>These pages describe how to use common data transfer software on the UCR HPCC cluster.&lt;/p>
 &lt;/blockquote></description></item></channel></rss>
