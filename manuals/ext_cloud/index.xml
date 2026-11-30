@@ -12,7 +12,7 @@ Within the email will contain a link to set your password.&lt;/p>
 &lt;h2 id="data-management">Data Management&lt;/h2>
 &lt;p>There are a few ways to upload/download data, for example you can browse your files from the &lt;a href="https://de.cyverse.org/data">Discovery Environment&lt;/a>.
 However here we will focus on the command line method, since that is directly supported on the HPC cluster.
-Please refer to &lt;a href="https://cyverse-data-store-quickstart.readthedocs-hosted.com/en/latest/">here&lt;/a> for additoinal methods.&lt;/p>
+Please refer to &lt;a href="https://learning.cyverse.org/ds/">here&lt;/a> for additoinal methods.&lt;/p>
 &lt;p>First you will need to load the icommands tools:&lt;/p>
 &lt;pre>&lt;code class="language-bash">module load icommands/4.1.10
 &lt;/code>&lt;/pre>
@@ -64,7 +64,7 @@ Please refer to &lt;a href="https://cyverse-data-store-quickstart.readthedocs-ho
 &lt;p>Please contact &lt;a href="mailto:support@hpcc.ucr.edu">support&lt;/a> for help creating a custom app, or any other questions.&lt;/p></description></item><item><title>Manuals: PRP</title><link>https://hpcc.ucr.edu/manuals/ext_cloud/prp/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/ext_cloud/prp/</guid><description>
 &lt;blockquote>
 &lt;p>CAVEATS:&lt;/p>
-&lt;p>A fair amount of resources must be manually calculated from the &lt;a href="https://nautilus.optiputer.net/resources">currently available&lt;/a>.&lt;/p>
+&lt;p>A fair amount of resources must be manually calculated from the &lt;a href="https://portal.nrp.ai/resources">currently available&lt;/a>.&lt;/p>
 &lt;p>Also, it seems like a beta feature would repalce what I did here:&lt;/p>
 &lt;p>&lt;a href="https://kubernetes.io/blog/2021/04/19/introducing-indexed-jobs/">https://kubernetes.io/blog/2021/04/19/introducing-indexed-jobs/&lt;/a>&lt;/p>
 &lt;/blockquote>
@@ -86,7 +86,7 @@ In order to run these actions locally you will need to install &lt;code>kubectl&
 &lt;p>For &lt;code>kubectl&lt;/code> to function, it requires your &lt;code>config&lt;/code> file provdied by &lt;code>PRP&lt;/code>.
 In order to get the &lt;code>PRP&lt;/code> Kubernetes &lt;code>config&lt;/code> file, do the following:&lt;/p>
 &lt;ol>
-&lt;li>Visit &lt;a href="https://nautilus.optiputer.net/">Nautilus Portal&lt;/a>&lt;/li>
+&lt;li>Visit &lt;a href="https://portal.nrp.ai/">Nautilus Portal&lt;/a>&lt;/li>
 &lt;li>Click on &lt;code>Login&lt;/code> in upper right coner.&lt;/li>
 &lt;li>Login using CILogon credentials (A.K.A UCR &lt;code>netID&lt;/code>).&lt;/li>
 &lt;li>Once authenticated, click on the &lt;code>Get config&lt;/code> in the upper right conner.&lt;/li>
@@ -154,18 +154,18 @@ git pull upstream master
 &lt;h2 id="links">Links&lt;/h2>
 &lt;ul>
 &lt;li>Help - &lt;a href="https://element.nrp-nautilus.io">https://element.nrp-nautilus.io&lt;/a>&lt;/li>
-&lt;li>Resources - &lt;a href="https://nautilus.optiputer.net/resources">https://nautilus.optiputer.net/resources&lt;/a>&lt;/li>
-&lt;li>Monitoring - &lt;a href="https://grafana.nautilus.optiputer.net">https://grafana.nautilus.optiputer.net&lt;/a>&lt;/li>
+&lt;li>Resources - &lt;a href="https://portal.nrp.ai/resources">https://portal.nrp.ai/resources&lt;/a>&lt;/li>
+&lt;li>Monitoring - &lt;a href="https://grafana.nrp-nautilus.io">https://grafana.nrp-nautilus.io&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>Manuals: XSEDE</title><link>https://hpcc.ucr.edu/manuals/ext_cloud/xsede/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/ext_cloud/xsede/</guid><description>
 &lt;p>If you require large amounts of resources (ie. 1000s of CPUs, or 100s of GPUs) then access to the computing resources at the &lt;a href="https://nsf.gov/">NSF&lt;/a> funded &lt;a href="https://www.xsede.org/">XSEDE&lt;/a> might be a good option.&lt;/p>
 &lt;h2 id="account">Account&lt;/h2>
-&lt;p>To create an account, visit the &lt;a href="https://portal.xsede.org/documentation-overview#portal">XSEDE Portal&lt;/a>.&lt;/p>
+&lt;p>To create an account, visit the &lt;a href="https://identity.access-ci.org/new-user">ACCESS Portal&lt;/a> (ACCESS replaced XSEDE in 2022).&lt;/p>
 &lt;h2 id="proposal">Proposal&lt;/h2>
-&lt;p>As stated previously, writting a propoasl and then getting it approved is required to gain access to XSEDE. Instructions on how to do this are outlined &lt;a href="https://portal.xsede.org/documentation-overview#allocations-webinar">here&lt;/a>.&lt;/p>
+&lt;p>As stated previously, writting a propoasl and then getting it approved is required to gain access to XSEDE. Instructions on how to do this are outlined &lt;a href="https://allocations.access-ci.org/get-your-first-project">here&lt;/a>.&lt;/p>
 &lt;h2 id="data-management">Data Management&lt;/h2>
-&lt;p>There are several methods used to transfer data to and from XSEDE resources, they are outlined &lt;a href="https://portal.xsede.org/documentation-overview#transferring">here&lt;/a>&lt;/p>
+&lt;p>There are several methods used to transfer data to and from XSEDE resources, they are outlined &lt;a href="https://support.access-ci.org/">here&lt;/a>&lt;/p>
 &lt;h2 id="jobs">Jobs&lt;/h2>
 &lt;p>For submitting jobs, XSEDE also supports Slurm, which is similar to what we already use on the HPC cluster.&lt;/p>
-&lt;p>Example on how to submit Slurm style jobs are described &lt;a href="https://portal.xsede.org/documentation-overview#compenv-jobs">here&lt;/a>&lt;/p>
+&lt;p>Example on how to submit Slurm style jobs are described &lt;a href="https://support.access-ci.org/">here&lt;/a>&lt;/p>
 &lt;h2 id="ucr-campus-champion">UCR Campus Champion&lt;/h2>
 &lt;p>You can contact &lt;a href="mailto:jordan.hayes@ucr.edu">Jordan Hayes&lt;/a> for additional information regarding XSEDE and how to gain access.&lt;/p></description></item></channel></rss>

@@ -1088,7 +1088,7 @@ on &lt;a href="https://conda.io/projects/conda/en/latest/user-guide/tasks/manage
 &lt;pre>&lt;code class="language-bash">conda env remove --name myenv
 &lt;/code>&lt;/pre>
 &lt;h4 id="more-info">More Info&lt;/h4>
-&lt;p>For more information regarding conda please visit &lt;a href="https://conda.io/docs/user-guide/">Conda Docs&lt;/a>.&lt;/p>
+&lt;p>For more information regarding conda please visit &lt;a href="https://docs.conda.io/projects/conda/en/latest/user-guide/">Conda Docs&lt;/a>.&lt;/p>
 &lt;h3 id="jupyter">Jupyter&lt;/h3>
 &lt;p>You can run jupyter as an interactive job or you can use the web instance, see &lt;a href="https://hpcc.ucr.edu/manuals/linux_basics/text/#jupyter-server">Jupyter Usage&lt;/a> for details.&lt;/p>
 &lt;h4 id="virtual-environments-kernels">Virtual Environments (Kernels)&lt;/h4>
@@ -2034,7 +2034,7 @@ Essentially, this provides an RStudio like working environment within a terminal
 which is often more flexible when working on remote systems than a GUI solution.
 It also can be combined with tmux to support &amp;lsquo;persistent&amp;rsquo; R sessions that can be de- and
 re-attached (see tmux session above).&lt;/p>
-&lt;center>&lt;img title="Nvim-R" src="https://raw.githubusercontent.com/jalvesaq/Nvim-R/master/Nvim-R.gif" >&lt;/center>
+&lt;center>&lt;img title="Nvim-R" src="https://raw.githubusercontent.com/jalvesaq/Vim-R/012cd58ecb11eac9896820ef7682097c53898ad9/Nvim-R.gif" >&lt;/center>
 &lt;center>Nvim-R IDE for R&lt;/center>
 &lt;h3 id="quick-configuration-in-user-accounts">Quick configuration in user accounts&lt;/h3>
 &lt;p>The following steps 1-3 can be skipped if Nvim, Tmux and nvimR are already configured on a user&amp;rsquo;s system or account. One can also follow the &lt;a href="https://github.com/tgirke/Nvim-R_Tmux">detailed
@@ -2045,7 +2045,7 @@ instructions&lt;/a> for installing &lt;code>Nvim-R-Tmux&lt;/code> from scratch.&
 &lt;li>Follow usage instructions of next section.&lt;/li>
 &lt;/ol>
 &lt;h3 id="basic-usage-of-nvim-r-tmux">Basic usage of Nvim-R-Tmux&lt;/h3>
-&lt;p>The official and much more detailed user manual for &lt;code>Nvim-R&lt;/code> is available &lt;a href="https://github.com/jalvesaq/Nvim-R/blob/master/doc/Nvim-R.txt">here&lt;/a>.
+&lt;p>The official and much more detailed user manual for &lt;code>Nvim-R&lt;/code> is available &lt;a href="https://github.com/jalvesaq/Vim-R/blob/master/doc/Vim-R.txt">here&lt;/a>.
 The following gives a short introduction into the basic usage of Nvim-R-Tmux:&lt;/p>
 &lt;p>&lt;strong>1. Start tmux session&lt;/strong> (optional)&lt;/p>
 &lt;p>Note, running Nvim from within a tmux session is optional. Skip this step if tmux functionality is not required (&lt;em>e.g.&lt;/em> re-attaching to sessions on remote systems).&lt;/p>
@@ -2091,7 +2091,7 @@ by pressing the key sequence &lt;code>\s&lt;/code> (corresponds to &lt;code>\rf&
 with the space bar. More details are available &lt;a href="https://github.com/jalvesaq/vimcmdline">here&lt;/a>.&lt;/p></description></item><item><title>Manuals: Parallel Evaluations in R</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/parallelr/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/parallelr/</guid><description>
 &lt;h1 id="overview">Overview&lt;/h1>
 &lt;p>R provides a variety of packages for parallel computations. One of the most
-comprehensive parallel computing environments for R is &lt;a href="https://mllg.github.io/batchtools/articles/batchtools.html">&lt;code>batchtools&lt;/code>&lt;/a>
+comprehensive parallel computing environments for R is &lt;a href="https://batchtools.mlr-org.com/articles/batchtools.html">&lt;code>batchtools&lt;/code>&lt;/a>
 (formerly &lt;code>BatchJobs&lt;/code>). It supports both multi-core and multi-node computations with and
 without schedulers. By making use of cluster template files, most schedulers
 and queueing systems are also supported (e.g. Torque, Sun Grid Engine, Slurm).&lt;/p>
