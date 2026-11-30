@@ -99,7 +99,7 @@ Since the new platform is built using `GCC 8.5`, then all previous compiled soft
 If you cannot find what you are looking for send an installation request to [support@hpcc.ucr.edu](mailto:support@hpcc.ucr.edu).
 
 Compatibility mode (`singularity`) can be used to run the older `CentOS 7` modules, however this may not work in all cases.
-Please refer to our [Singularity Examples](/manuals/hpc_cluster/singularity/) for more information.
+Please refer to our [Apptainer (Singularity) Examples](/manuals/hpc_cluster/singularity/) for more information.
 
 ### Bash
 

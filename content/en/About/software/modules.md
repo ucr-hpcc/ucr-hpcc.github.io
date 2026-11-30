@@ -46,6 +46,8 @@ To view this list at the command line, use:
 |antismash|7.0.0|
 |anvio|7.1|
 |anvio|8.0|
+|apptainer|1.4.5|
+|apptainer|1.5.3|
 |arcs|1.2.3|
 |aria2|1.36.0|
 |aspera|3.6.0|
@@ -682,8 +684,10 @@ To view this list at the command line, use:
 |signalp|6.0g-gpu|
 |signalp|6.0h|
 |signalp|6.0h-gpu|
-|singularity-ce|3.9.3|
-|singularity|3.9.3|
+|singularity-ce|3.9.3(default)|
+|singularity-ce|4.3.2|
+|singularity|3.9.3(default)|
+|singularity|4.3.2|
 |sirius|5.8.1|
 |slow5tools|0.7.0|
 |slurm-drmaa|1.1.3|

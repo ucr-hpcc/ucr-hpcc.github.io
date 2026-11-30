@@ -11,13 +11,13 @@ weight: 1
 
 You can load AlphaFold3 using the following commands:
 ```bash
-module load alphafold/3
-singularity shell $ALPHAFOLD_SING
+module load apptainer alphafold/3
+apptainer shell $ALPHAFOLD_SING
 ```
 You can also run AlphaFold3 with a gpu. If you wish to use a GPU, [log into an A100 gpu node](https://hpcc.ucr.edu/manuals/hpc_cluster/jobs/#gpu-jobs) and then use the following commands:
 ```bash
-module load alphafold/3
-singularity shell --nv $ALPHAFOLD_SING
+module load apptainer alphafold/3
+apptainer shell --nv $ALPHAFOLD_SING
 ```
 
 ### Using AlphaFold databases
@@ -26,8 +26,8 @@ A handful of databases are available at `$ALPHAFOLD_DB` (available after loading
 
 An example command is as follows:
 ```bash
-module load alphafold/3
-singularity shell --nv $ALPHAFOLD_SING
+module load apptainer alphafold/3
+apptainer shell --nv $ALPHAFOLD_SING
 # Commands from here on are run inside of the Alphafold container
 python3 /app/alphafold/run_alphafold.py \
 --model_dir=$ALPHAFOLD_DB/model \
@@ -69,13 +69,13 @@ Description of AlphaFold2
 
 You can load AlphaFold2 using the following commands:
 ```bash
-module load alphafold/2
-singularity shell $ALPHAFOLD_SING
+module load apptainer alphafold/2
+apptainer shell $ALPHAFOLD_SING
 ```
 You can also run AlphaFold2 with a gpu. If you wish to use a GPU, [log into a P100 gpu node](https://hpcc.ucr.edu/manuals/hpc_cluster/jobs/#gpu-jobs) and then use the following commands:
 ```bash
-module load alphafold/2
-singularity shell --nv $ALPHAFOLD_SING
+module load apptainer alphafold/2
+apptainer shell --nv $ALPHAFOLD_SING
 ```
 
 ### Using Alphafold Databases

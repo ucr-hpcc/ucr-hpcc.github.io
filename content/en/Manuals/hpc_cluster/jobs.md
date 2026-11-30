@@ -703,7 +703,7 @@ mpirun maker # Provide appropriate maker options here
 
 The range of differing jobs and how to submit them is endless:
 
-    1. Singularity containers
+    1. [Apptainer (Singularity) containers](/manuals/hpc_cluster/singularity/)
     2. Database services
     3. Graphical user interfaces
     4. Etc ...
