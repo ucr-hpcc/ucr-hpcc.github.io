@@ -275,7 +275,7 @@ which is often more flexible when working on remote systems than a GUI solution.
 It also can be combined with tmux to support 'persistent' R sessions that can be de- and
 re-attached (see tmux session above). 
 
-<center><img title="Nvim-R" src="https://raw.githubusercontent.com/jalvesaq/Nvim-R/master/Nvim-R.gif" ></center>
+<center><img title="Nvim-R" src="https://raw.githubusercontent.com/jalvesaq/Vim-R/012cd58ecb11eac9896820ef7682097c53898ad9/Nvim-R.gif" ></center>
 <center>Nvim-R IDE for R</center>
 
 
@@ -290,7 +290,7 @@ instructions](https://github.com/tgirke/Nvim-R_Tmux) for installing `Nvim-R-Tmux
 
 ### Basic usage of Nvim-R-Tmux
 
-The official and much more detailed user manual for `Nvim-R` is available [here](https://github.com/jalvesaq/Nvim-R/blob/master/doc/Nvim-R.txt).
+The official and much more detailed user manual for `Nvim-R` is available [here](https://github.com/jalvesaq/Vim-R/blob/master/doc/Vim-R.txt).
 The following gives a short introduction into the basic usage of Nvim-R-Tmux:
 
 __1. Start tmux session__ (optional)

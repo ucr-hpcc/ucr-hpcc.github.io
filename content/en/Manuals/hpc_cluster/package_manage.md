@@ -129,7 +129,7 @@ conda env remove --name myenv
 ```
 
 #### More Info
-For more information regarding conda please visit [Conda Docs](https://conda.io/docs/user-guide/).
+For more information regarding conda please visit [Conda Docs](https://docs.conda.io/projects/conda/en/latest/user-guide/).
 
 ### Jupyter
 You can run jupyter as an interactive job or you can use the web instance, see [Jupyter Usage](https://hpcc.ucr.edu/manuals/linux_basics/text/#jupyter-server) for details.

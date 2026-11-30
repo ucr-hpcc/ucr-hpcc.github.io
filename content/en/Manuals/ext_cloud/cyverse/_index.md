@@ -24,7 +24,7 @@ Within the email will contain a link to set your password.
 
 There are a few ways to upload/download data, for example you can browse your files from the [Discovery Environment](https://de.cyverse.org/data).
 However here we will focus on the command line method, since that is directly supported on the HPC cluster.
-Please refer to [here](https://cyverse-data-store-quickstart.readthedocs-hosted.com/en/latest/) for additoinal methods.
+Please refer to [here](https://learning.cyverse.org/ds/) for additoinal methods.
 
 First you will need to load the icommands tools:
 

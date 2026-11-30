@@ -7,7 +7,7 @@ toc_hide: true
 
 > CAVEATS:
 >
-> A fair amount of resources must be manually calculated from the [currently available](https://nautilus.optiputer.net/resources).
+> A fair amount of resources must be manually calculated from the [currently available](https://portal.nrp.ai/resources).
 >
 > Also, it seems like a beta feature would repalce what I did here:
 >
@@ -42,7 +42,7 @@ If you do not yet have `conda` installed, follow these [instructions](https://co
 
 For `kubectl` to function, it requires your `config` file provdied by `PRP`.
 In order to get the `PRP` Kubernetes `config` file, do the following:
-  1. Visit [Nautilus Portal](https://nautilus.optiputer.net/)
+  1. Visit [Nautilus Portal](https://portal.nrp.ai/)
   2. Click on `Login` in upper right coner.
   3. Login using CILogon credentials (A.K.A UCR `netID`).
   4. Once authenticated, click on the `Get config` in the upper right conner.
@@ -140,6 +140,6 @@ git pull upstream master
 ## Links
 
 * Help - https://element.nrp-nautilus.io
-* Resources - https://nautilus.optiputer.net/resources
-* Monitoring - https://grafana.nautilus.optiputer.net
+* Resources - https://portal.nrp.ai/resources
+* Monitoring - https://grafana.nrp-nautilus.io
 

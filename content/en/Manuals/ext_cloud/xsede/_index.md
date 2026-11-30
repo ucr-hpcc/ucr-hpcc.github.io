@@ -9,21 +9,21 @@ If you require large amounts of resources (ie. 1000s of CPUs, or 100s of GPUs) t
 
 ## Account
 
-To create an account, visit the [XSEDE Portal](https://portal.xsede.org/documentation-overview#portal).
+To create an account, visit the [ACCESS Portal](https://identity.access-ci.org/new-user) (ACCESS replaced XSEDE in 2022).
 
 ## Proposal
 
-As stated previously, writting a propoasl and then getting it approved is required to gain access to XSEDE. Instructions on how to do this are outlined [here](https://portal.xsede.org/documentation-overview#allocations-webinar).
+As stated previously, writting a propoasl and then getting it approved is required to gain access to XSEDE. Instructions on how to do this are outlined [here](https://allocations.access-ci.org/get-your-first-project).
 
 ## Data Management
 
-There are several methods used to transfer data to and from XSEDE resources, they are outlined [here](https://portal.xsede.org/documentation-overview#transferring)
+There are several methods used to transfer data to and from XSEDE resources, they are outlined [here](https://support.access-ci.org/)
 
 ## Jobs
 
 For submitting jobs, XSEDE also supports Slurm, which is similar to what we already use on the HPC cluster.
 
-Example on how to submit Slurm style jobs are described [here](https://portal.xsede.org/documentation-overview#compenv-jobs)
+Example on how to submit Slurm style jobs are described [here](https://support.access-ci.org/)
 
 ## UCR Campus Champion
 
