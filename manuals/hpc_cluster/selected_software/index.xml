@@ -200,9 +200,9 @@ claude
 &lt;p>Split the window vertically with &lt;code>Ctrl-a %&lt;/code> (or &lt;code>Ctrl-b %&lt;/code> if you use the default tmux prefix). A new terminal pane opens on the right.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>The new pane runs on the head node. To work on the same compute node as Claude Code, join your existing job from the right pane:&lt;/p>
-&lt;pre>&lt;code class="language-sh">squeue -u $USER # Find the JOBID of your srun session
-srun --jobid=&amp;lt;JOBID&amp;gt; --overlap --pty bash -l # Open a shell inside that job
+&lt;p>The new pane runs on the head node. To work on the same compute node as Claude Code, find which node your job is running on and SSH to it from the right pane:&lt;/p>
+&lt;pre>&lt;code class="language-sh">squeue --me # Find the node your srun session is running on (NODELIST column)
+ssh &amp;lt;nodename&amp;gt; # Log in directly to that node
 &lt;/code>&lt;/pre>
 &lt;p>For light tasks, such as checking &lt;code>squeue&lt;/code> or viewing files, you can stay on the head node instead.&lt;/p>
 &lt;/li>
