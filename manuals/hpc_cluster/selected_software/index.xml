@@ -88,7 +88,128 @@ apptainer shell --nv $ALPHAFOLD_SING
 --output_dir=&amp;lt;path to output directory&amp;gt;
 &lt;/code>&lt;/pre>
 &lt;p>Remember to fill in your fasta path and output dir if you wish to use these templates.&lt;/p>
-&lt;p>Additionally, these are not the only two methods of running AlphaFold, and different modes might require different sets of arguments to be passed to &lt;code>alphafold.py&lt;/code>. For more details regarding what parameters are available, as well as more examples, please refer to the &lt;a href="https://github.com/deepmind/alphafold">Alphafold Github Repo&lt;/a>.&lt;/p></description></item><item><title>Manuals: Databases on the HPCC</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/databases/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/databases/</guid><description>
+&lt;p>Additionally, these are not the only two methods of running AlphaFold, and different modes might require different sets of arguments to be passed to &lt;code>alphafold.py&lt;/code>. For more details regarding what parameters are available, as well as more examples, please refer to the &lt;a href="https://github.com/deepmind/alphafold">Alphafold Github Repo&lt;/a>.&lt;/p></description></item><item><title>Manuals: Claude Code Usage on HPCC</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/claude/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/claude/</guid><description>
+&lt;h2 id="what-is-claude-code">What is Claude Code?&lt;/h2>
+&lt;p>&lt;a href="https://code.claude.com/docs/en/overview">Claude Code&lt;/a> is an AI coding assistant from Anthropic. It can read your code, edit files, run commands, and help with tasks such as writing scripts, debugging, and explaining unfamiliar code. It can be used from a terminal or from inside VSCode.&lt;/p>
+&lt;p>The sections below explain how to install and use Claude Code on the cluster. For full documentation, see the official &lt;a href="https://code.claude.com/docs/en/overview">Claude Code docs&lt;/a>.&lt;/p>
+&lt;h3 id="requirements">Requirements&lt;/h3>
+&lt;ul>
+&lt;li>A paid Claude account (Pro, Max, Team, or Enterprise) or an Anthropic Console (API) account. The free Claude.ai plan does not include Claude Code.&lt;/li>
+&lt;li>A web browser on your local machine to complete the login.&lt;/li>
+&lt;/ul>
+&lt;h3 id="please-use-a-compute-node">Please use a compute node&lt;/h3>
+&lt;p>Claude Code runs commands and can use a fair amount of CPU and memory while it works. Please do &lt;strong>not&lt;/strong> run it on a head node. Start an interactive session first, and run Claude Code inside that session:&lt;/p>
+&lt;pre>&lt;code class="language-sh">srun -p epyc -t 5:00:00 --pty -c 4 --mem=8g bash -l # Customize as needed
+&lt;/code>&lt;/pre>
+&lt;p>More information about interactive jobs can be found on our &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/jobs/#interactive-submission">Managing Jobs&lt;/a> page.&lt;/p>
+&lt;h2 id="installing-claude-code">Installing Claude Code&lt;/h2>
+&lt;p>Claude Code is installed in your own home directory, so no administrator access is needed. Run the native installer from the cluster:&lt;/p>
+&lt;pre>&lt;code class="language-sh">curl -fsSL https://claude.ai/install.sh | bash
+&lt;/code>&lt;/pre>
+&lt;p>The installer does not show progress while it downloads, so give it a minute. It installs the &lt;code>claude&lt;/code> command into &lt;code>~/.local/bin&lt;/code>. Once it finishes, open a new terminal (or run &lt;code>bash -l&lt;/code>) and check the install:&lt;/p>
+&lt;pre>&lt;code class="language-sh">claude --version
+&lt;/code>&lt;/pre>
+&lt;p>If the command is not found, make sure &lt;code>~/.local/bin&lt;/code> is on your &lt;code>PATH&lt;/code>:&lt;/p>
+&lt;pre>&lt;code class="language-sh">echo 'export PATH=&amp;quot;$HOME/.local/bin:$PATH&amp;quot;' &amp;gt;&amp;gt; ~/.bashrc
+source ~/.bashrc
+&lt;/code>&lt;/pre>
+&lt;p>The native install updates itself in the background. You can also update by hand with &lt;code>claude update&lt;/code>, or check for problems with &lt;code>claude doctor&lt;/code>.&lt;/p>
+&lt;blockquote>
+&lt;p>Note: Claude Code can also be installed with &lt;code>npm install -g @anthropic-ai/claude-code@latest&lt;/code>, which requires Node.js 22 or later. Never use &lt;code>sudo&lt;/code> with this command. The native installer above is recommended.&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="using-claude-code-in-the-terminal">Using Claude Code in the Terminal&lt;/h2>
+&lt;h3 id="starting-a-session">Starting a session&lt;/h3>
+&lt;p>From your interactive session, change into your project directory and start Claude Code:&lt;/p>
+&lt;pre>&lt;code class="language-sh">cd ~/bigdata/my_project
+claude
+&lt;/code>&lt;/pre>
+&lt;p>Claude Code works on the files in the directory it is started from, so always start it from the folder you want it to work in.&lt;/p>
+&lt;h3 id="logging-in">Logging in&lt;/h3>
+&lt;p>The first time you run &lt;code>claude&lt;/code>, it will ask you to log in. Because the cluster has no web browser, Claude Code will print a login URL. Copy that URL into the browser on your local machine, sign in, and, if asked, paste the code shown in your browser back into the terminal. You only need to do this once; the login is saved in your home directory.&lt;/p>
+&lt;p>You can log in again or switch accounts at any time with the &lt;code>/login&lt;/code> command inside Claude Code.&lt;/p>
+&lt;h3 id="basic-usage">Basic usage&lt;/h3>
+&lt;p>Type a request in plain language and press &lt;code>Enter&lt;/code>. For example:&lt;/p>
+&lt;pre>&lt;code>explain what the scripts in this folder do
+&lt;/code>&lt;/pre>
+&lt;pre>&lt;code>write a Slurm batch script that runs analysis.py on 8 cores with 16GB of memory
+&lt;/code>&lt;/pre>
+&lt;p>Claude Code will ask for your permission before editing files or running commands. Review each request before you accept it.&lt;/p>
+&lt;p>You can also start a session with a prompt, or run a single request without opening an interactive session:&lt;/p>
+&lt;pre>&lt;code class="language-sh">claude &amp;quot;find and fix the bug in parse_data.py&amp;quot;
+claude -p &amp;quot;summarize the errors in this log&amp;quot; &amp;lt; slurm-123456.out
+&lt;/code>&lt;/pre>
+&lt;h3 id="useful-commands">Useful commands&lt;/h3>
+&lt;p>Inside a session, commands that start with &lt;code>/&lt;/code> control Claude Code itself:&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Command&lt;/th>
+&lt;th>Description&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>/help&lt;/code>&lt;/td>
+&lt;td>List available commands&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/login&lt;/code>&lt;/td>
+&lt;td>Log in or switch accounts&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/model&lt;/code>&lt;/td>
+&lt;td>Choose which Claude model to use&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/plan&lt;/code>&lt;/td>
+&lt;td>Have Claude make a plan before changing anything&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/compact&lt;/code>&lt;/td>
+&lt;td>Shrink the conversation to free up context&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/usage&lt;/code>&lt;/td>
+&lt;td>Show plan limits or session cost&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>/config&lt;/code>&lt;/td>
+&lt;td>Change settings&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>To leave Claude Code, type &lt;code>/exit&lt;/code> or press &lt;code>Ctrl+C&lt;/code> twice. When you are done, remember to &lt;code>exit&lt;/code> your interactive &lt;code>srun&lt;/code> session as well.&lt;/p>
+&lt;p>A full list of commands and options is in the &lt;a href="https://code.claude.com/docs/en/cli-reference">CLI reference&lt;/a>.&lt;/p>
+&lt;h2 id="using-claude-code-in-vscode">Using Claude Code in VSCode&lt;/h2>
+&lt;p>Claude Code has a VSCode extension that adds a chat panel, inline diffs of proposed changes, and the ability to reference files and selections directly from the editor.&lt;/p>
+&lt;h3 id="connecting-vscode-to-the-cluster">Connecting VSCode to the cluster&lt;/h3>
+&lt;p>Please do &lt;strong>not&lt;/strong> use Remote SSH to connect VSCode to the cluster, as it runs on a head node. Instead, follow our &lt;a href="https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/vscode/">VSCode Usage&lt;/a> page to start a VSCode Remote Tunnel from an interactive session on a compute node and connect to it.&lt;/p>
+&lt;h3 id="installing-the-extension">Installing the extension&lt;/h3>
+&lt;p>Once you are connected to your tunnel:&lt;/p>
+&lt;ol>
+&lt;li>Open the Extensions view (&lt;code>Ctrl+Shift+X&lt;/code>, or &lt;code>Cmd+Shift+X&lt;/code> on Mac).&lt;/li>
+&lt;li>Search for &lt;strong>Claude Code&lt;/strong> (published by Anthropic) and install it. If VSCode asks, choose to install it on the remote tunnel so that it runs on the cluster.&lt;/li>
+&lt;/ol>
+&lt;p>The extension requires VSCode 1.94.0 or later.&lt;/p>
+&lt;h3 id="using-the-extension">Using the extension&lt;/h3>
+&lt;ul>
+&lt;li>Open any file and click the Claude icon (an orange starburst) at the top right of the editor. You can also open the Command Palette (&lt;code>Ctrl+Shift+P&lt;/code>) and run &lt;strong>Claude Code: Open in New Tab&lt;/strong>.&lt;/li>
+&lt;li>The first time, sign in with your &lt;strong>Claude.ai subscription&lt;/strong> or &lt;strong>Anthropic Console&lt;/strong> account and finish the login in your browser.&lt;/li>
+&lt;li>Type in the prompt box and press &lt;code>Enter&lt;/code> to send. Use &lt;code>Shift+Enter&lt;/code> for a new line.&lt;/li>
+&lt;li>Type &lt;code>@&lt;/code> followed by a file name to add that file to the conversation, or select lines in the editor and press &lt;code>Alt+K&lt;/code> (&lt;code>Option+K&lt;/code> on Mac) to reference them.&lt;/li>
+&lt;li>Proposed edits are shown as diffs, which you can accept or reject.&lt;/li>
+&lt;li>For a guided tour, run &lt;strong>Claude Code: Open Walkthrough&lt;/strong> from the Command Palette.&lt;/li>
+&lt;/ul>
+&lt;p>The extension and the terminal &lt;code>claude&lt;/code> command share the same login, so if you have already logged in from the terminal you will not need to log in again.&lt;/p>
+&lt;p>You can also simply run &lt;code>claude&lt;/code> in VSCode&amp;rsquo;s built-in terminal (&lt;code>Ctrl+`&lt;/code>), as described in the terminal section above. Remember to run &lt;code>bash -l&lt;/code> first if the terminal does not load your usual environment.&lt;/p>
+&lt;h3 id="cleaning-up">Cleaning up&lt;/h3>
+&lt;p>When you are finished, close VSCode, stop the tunnel on the cluster with &lt;code>Ctrl+C&lt;/code>, and exit your interactive &lt;code>srun&lt;/code> session.&lt;/p>
+&lt;h2 id="things-to-keep-in-mind">Things to keep in mind&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Review before you accept.&lt;/strong> Claude Code can make mistakes. Check file edits and commands before approving them, especially commands that delete or move data.&lt;/li>
+&lt;li>&lt;strong>Protect sensitive data.&lt;/strong> Your prompts and the files Claude Code reads are sent to Anthropic to be processed. Do not use Claude Code on data that you are not permitted to share with outside services, such as restricted or protected data.&lt;/li>
+&lt;li>&lt;strong>Do not let it submit large numbers of jobs&lt;/strong> without checking the job scripts first.&lt;/li>
+&lt;/ul></description></item><item><title>Manuals: Databases on the HPCC</title><link>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/databases/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://hpcc.ucr.edu/manuals/hpc_cluster/selected_software/databases/</guid><description>
 &lt;p>&lt;strong>NOTE: This page is a work in progress. Some information is subject to change.&lt;/strong>&lt;/p>
 &lt;h2 id="databases">Databases&lt;/h2>
 &lt;p>The following is a list of databases maintained by the HPCC. Due to the fairly large nature of the databases, we cannot commit to storing databases forever, so a retention period is put in place. For projects that require older databases, please plan to mirror the database to your own storage.&lt;/p>
