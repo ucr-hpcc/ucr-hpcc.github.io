@@ -109,6 +109,48 @@ To leave Claude Code, type `/exit` or press `Ctrl+C` twice. When you are done, r
 
 A full list of commands and options is in the [CLI reference](https://code.claude.com/docs/en/cli-reference).
 
+### Using Claude Code with tmux
+
+[Tmux](https://hpcc.ucr.edu/manuals/hpc_cluster/terminalide/#tmux-virtual-terminal-multiplexer) works well with Claude Code. A useful layout is a vertical split, with Claude Code on the left and a regular terminal on the right. You can then check files, look at output, or watch your jobs while Claude Code works. Because tmux sessions are persistent, Claude Code also keeps running if your connection to the cluster drops, and you can re-attach later.
+
+Following our [tmux guidelines](https://hpcc.ucr.edu/manuals/hpc_cluster/terminalide/#important-considerations-for-virtual-tmux-sessions), start tmux on the head node and run `srun` from inside it:
+
+1. Start tmux on the head node (or use `tmux a` to attach to an existing session):
+
+    ```sh
+    tmux
+    ```
+
+2. In the first pane, start an interactive session on a compute node, then start Claude Code in your project directory:
+
+    ```sh
+    srun -p epyc -t 5:00:00 --pty -c 4 --mem=8g bash -l  # Customize as needed
+    cd ~/bigdata/my_project
+    claude
+    ```
+
+3. Split the window vertically with `Ctrl-a %` (or `Ctrl-b %` if you use the default tmux prefix). A new terminal pane opens on the right.
+
+4. The new pane runs on the head node. To work on the same compute node as Claude Code, find which node your job is running on and SSH to it from the right pane:
+
+    ```sh
+    squeue --me          # Find the node your srun session is running on (NODELIST column)
+    ssh <nodename>       # Log in directly to that node
+    ```
+
+    For light tasks, such as checking `squeue` or viewing files, you can stay on the head node instead.
+
+Useful key bindings for this layout:
+
+* `Ctrl-a <left or right arrow>`: move between the Claude Code pane and the terminal pane
+* `Ctrl-a z`: zoom the current pane to the full window; press again to return to the split
+* `Ctrl-a d`: detach from the session, leaving Claude Code running
+* `tmux a`: re-attach to the session later (log in to the same head node first)
+
+When you are finished, exit Claude Code, then type `exit` in each pane (once to leave the `srun` session, and again to close the pane). The tmux session ends when its last pane is closed. Keep in mind that Claude Code stops when the `srun` job reaches its time limit.
+
+For more on tmux, including setup, mouse support, and a full list of key bindings, see our [Terminal IDEs](https://hpcc.ucr.edu/manuals/hpc_cluster/terminalide/) page.
+
 ## Using Claude Code in VSCode
 
 Claude Code has a VSCode extension that adds a chat panel, inline diffs of proposed changes, and the ability to reference files and selections directly from the editor.
